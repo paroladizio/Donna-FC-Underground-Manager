@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚽ DONNA FC: Underground Manager</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <h1>⚽ DONNA FC: Underground Manager</h1>
+            <div class="header-info" id="headerInfo">
+                <span id="teamName">-</span>
+                <span id="budget">Budget: €0</span>
+                <span id="ugBudget" class="underground">🕶️ UG: €0</span>
+                <span id="reputation">Reputazione: -</span>
+                <span id="sponsorBadge"></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <button class="nav-btn active" data-view="dashboard">🏠 Dashboard</button>
+        <button class="nav-btn" data-view="squad">👥 Rosa</button>
+        <button class="nav-btn" data-view="tactics">⚽ Tattiche</button>
+        <button class="nav-btn" data-view="training">🏋️ Allenamento</button>
+        <button class="nav-btn" data-view="market">💰 Mercato</button>
+        <button class="nav-btn" data-view="sponsors">📺 Sponsor</button>
+        <button class="nav-btn" data-view="standings">📊 Classifica</button>
+        <button class="nav-btn" data-view="underground">🕶️ Underground</button>
+        <button class="nav-btn" data-view="news">📰 Notizie</button>
+        <button class="nav-btn" data-view="logos">🛡️ Loghi</button>
+    </nav>
+
+    <main class="main-content">
+
+        <!-- ═══════════════════════════════════════ -->
+        <!-- START SCREEN                            -->
+        <!-- ═══════════════════════════════════════ -->
+        <div id="startScreen" class="view active">
+            <div class="start-container">
+                <div class="title-screen">
+                    <h2>🎮 DONNA FC</h2>
+                    <h3>Underground Manager</h3>
+                    <p class="subtitle">Nel calcio femminile underground, non sempre vince la migliore...<br>A volte serve essere la più furba.</p>
+                </div>
+                <div class="start-form">
+                    <h4>Inizia Nuova Carriera</h4>
+                    <div class="form-group">
+                        <label>Nome Squadra</label>
+                        <input type="text" id="teamNameInput" value="FC Underground Queens" placeholder="Nome della tua squadra">
+                    </div>
+                    <div class="form-group">
+                        <label>Difficoltà</label>
+                        <select id="difficultySelect">
+                            <option value="easy">Facile – Budget alto, avversari deboli</option>
+                            <option value="normal" selected>Normale – Esperienza equilibrata</option>
+                            <option value="hard">Difficile – Budget basso, rivali forti</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary btn-large" id="startGameBtn">🎮 Inizia Partita</button>
+                    <div class="start-info">
+                        <h5>⚠️ Feature disponibili:</h5>
+                        <ul>
+                            <li>🏆 Campionato a 10 squadre, 18 turni</li>
+                            <li>👥 Rosa con statistiche complete</li>
+                            <li>⚽ 6 formazioni tattiche con effetti reali</li>
+                            <li>🏋️ 6 tipi di allenamento per sviluppare le giocatrici</li>
+                            <li>💰 Mercato: compra e vendi giocatrici</li>
+                            <li>📺 Sponsor: da Nike alla Camorra</li>
+                            <li>🕶️ 8 operazioni underground illegali</li>
+                            <li>🤝 Contatti mafia con sconti</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══════════════════════════════════════ -->
+        <!-- DASHBOARD                               -->
+        <!-- ═══════════════════════════════════════ -->
+        <div id="dashboardView" class="view">
+            <div class="dashboard-grid">
+                <div class="card">
+                    <h3>📊 Info Squadra</h3>
+                    <div class="team-stats">
+                        <div class="stat-item"><span class="stat-label">Posizione</span><span class="stat-value" id="teamPosition">-</span></div>
+                        <div class="stat-item"><span class="stat-label">Budget</span><span class="stat-value" id="teamBudget">€0</span></div>
+                        <div class="stat-item"><span class="stat-label">Budget Underground</span><span class="stat-value underground" id="undergroundBudget">€0</span></div>
+                        <div class="stat-item"><span class="stat-label">Reputazione</span><span class="stat-value" id="teamReputation">-</span></div>
+                        <div class="stat-item"><span class="stat-label">Formazione</span><span class="stat-value" id="dashFormation">4-4-2</span></div>
+                        <div class="stat-item"><span class="stat-label">Sponsor</span><span class="stat-value" id="dashSponsor">Nessuno</span></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>⚽ Prossima Partita</h3>
+                    <div id="nextMatchInfo"><p>Caricamento...</p></div>
+                    <button class="btn btn-primary" id="playMatchBtn">▶️ Gioca Partita</button>
+                </div>
+                <div class="card card-wide">
+                    <h3>📰 Ultime Notizie</h3>
+                    <div id="recentNews" class="news-list"><p>Nessuna notizia</p></div>
+                </div>
+                <div class="card">
+                    <h3>⚡ Azioni Rapide</h3>
+                    <div class="quick-actions">
+                        <button class="btn" onclick="showView('squad')">👥 Rosa</button>
+                        <button class="btn" onclick="showView('tactics')">⚽ Tattiche</button>
+                        <button class="btn" onclick="showView('training')">🏋️ Allena</button>
+                        <button class="btn" onclick="showView('market')">💰 Mercato</button>
+                        <button class="btn" onclick="showView('sponsors')">📺 Sponsor</button>
+                        <button class="btn btn-danger" onclick="showView('underground')">🕶️ Underground</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══════════════════════════════════════ -->
+        <!-- ROSA                                    -->
+        <!-- ═══════════════════════════════════════ -->
+        <div id="squadView" class="view">
+            <div class="card">
+                <h3>👥 Rosa Squadra</h3>
+                <div class="squad-filters">
+                    <button class="filter-btn active" data-position="all">Tutte</button>
+                    <button class="filter-btn" data-position="GK">Portieri</button>
+                    <button class="filter-btn" data-position="DEF">Difensori</button>
+                    <button class="filter-btn" data-position="MID">Centrocampiste</button>
+                    <button class="filter-btn" data-position="ATT">Attaccanti</button>
+                </div>
+                <div id="squadList" class="squad-list"><p>Caricamento rosa...</p></div>
+            </div>
+        </div>
+
+        <!-- ═══════════════════════════════════════ -->
+        <!-- TATTICHE                                -->
+        <!-- ═══════════════════════════════════════ -->
+        <div id="tacticsView" class="view">
+            <div class="two-col">
+                <div class="card">
+                    <h3>⚽ Scegli Formazione</h3>
+                    <p class="section-hint">La formazione influenza direttamente l'esito delle partite.</p>
+                    <div id="formationsList"></div>
+                </div>
+                <div class="card">
+                    <h3>📋 Stato Attuale</h3>
+                    <div id="tacticsCurrentInfo"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══════════════════════════════════════ -->
+        <!-- ALLENAMENTO                             -->
+        <!-- ═══════════════════════════════════════ -->
+        <div id="trainingView" class="view">
+            <div class="two-col">
+                <div class="card">
+                    <h3>👤 Seleziona Giocatrice</h3>
+                    <p class="section-hint">Clicca su una giocatrice per selezionarla, poi scegli il tipo di allenamento.</p>
+                    <div id="trainingSquadList"></div>
+                </div>
+                <div class="card">
+                    <h3>🏋️ Tipi di Allenamento</h3>
+                    <div id="selectedPlayerInfo" class="selected-player-box" style="display:none"></div>
+                    <div id="trainingTypesList"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══════════════════════════════════════ -->
+        <!-- MERCATO                                 -->
+        <!-- ═══════════════════════════════════════ -->
+        <div id="marketView" class="view">
+            <div class="market-tabs">
+                <button class="market-tab active" data-tab="buy">🛒 Acquista</button>
+                <button class="market-tab" data-tab="sell">💸 Vendi</button>
+            </div>
+            <!-- BUY -->
+            <div id="marketBuyPanel" class="market-panel">
+                <div class="two-col">
+                    <div class="card">
+                        <h3>🛒 Giocatrici Disponibili</h3>
+                        <div id="marketList"><p>Caricamento...</p></div>
+                    </div>
+                    <div class="card">
+                        <h3>💰 Fai un'Offerta</h3>
+                        <div id="buyOfferPanel">
+                            <p class="section-hint">← Seleziona una giocatrice dalla lista per fare un'offerta.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- SELL -->
+            <div id="marketSellPanel" class="market-panel" style="display:none">
+                <div class="two-col">
+                    <div class="card">
+                        <h3>💸 Seleziona chi Vendere</h3>
+                        <div id="sellSquadList"></div>
+                    </div>
+                    <div class="card">
+                        <h3>🏷️ Metti in Vendita</h3>
+                        <div id="sellOfferPanel">
+                            <p class="section-hint">← Seleziona una giocatrice dalla lista.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══════════════════════════════════════ -->
+        <!-- SPONSOR                                 -->
+        <!-- ═══════════════════════════════════════ -->
+        <div id="sponsorsView" class="view">
+            <div class="card" id="currentSponsorCard">
+                <h3>📺 Sponsor Attuale</h3>
+                <div id="currentSponsorInfo"><p>Nessuno sponsor attivo. Firma un contratto!</p></div>
+            </div>
+            <div class="sponsor-tabs">
+                <button class="sponsor-tab active" data-cat="legitimate">✅ Legittimi</button>
+                <button class="sponsor-tab" data-cat="questionable">⚠️ Dubbi</button>
+                <button class="sponsor-tab" data-cat="underground">🕶️ Underground</button>
+                <button class="sponsor-tab" data-cat="criminal">☠️ Criminali</button>
+                <button class="sponsor-tab" data-cat="absurd">🤪 Assurdi</button>
+            </div>
+            <div id="sponsorsList"></div>
+        </div>
+
+        <!-- ═══════════════════════════════════════ -->
+        <!-- CLASSIFICA                              -->
+        <!-- ═══════════════════════════════════════ -->
+        <div id="standingsView" class="view">
+        <div class="card">
+            <h3>Classifiche</h3>
+            <div class="serie-tabs" style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap">
+                <button class="serie-tab active" data-serie="A" onclick="switchSeriTab('A')">Serie A</button>
+                <button class="serie-tab" data-serie="B" onclick="switchSeriTab('B')">Serie B</button>
+                <button class="serie-tab" data-serie="C" onclick="switchSeriTab('C')">Serie C</button>
+                <button class="serie-tab" data-serie="D" onclick="switchSeriTab('D')">Serie D</button>
+            </div>
+            <div id="serieLabel" style="font-size:.8rem;color:#a78bfa;font-weight:700;margin-bottom:10px;text-transform:uppercase;letter-spacing:.08em">Serie A</div>
+            <table class="standings-table" id="standingsTable">
+                <thead><tr>
+                    <th>#</th><th>Squadra</th><th>G</th><th>V</th><th>P</th>
+                    <th>S</th><th>GF</th><th>GS</th><th>DR</th><th>Pt</th>
+                </tr></thead>
+                <tbody></tbody>
+            </table>
+            <div id="promotionInfo" style="margin-top:14px;font-size:.78rem;color:#64748b"></div>
+        </div>
+    </div>
+
+
+    <!-- ══════ LOGHI ══════ -->
+    <div id="logosView" class="view">
+        <div class="card">
+            <h3>🛡️ Loghi Squadre</h3>
+            <p class="section-hint">Clicca sul logo della tua squadra (⭐) per personalizzarlo. Il logo appare anche nellheader in alto.</p>
+            <div id="allLogosGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:16px;margin-top:14px"></div>
+        </div>
+    </div>
+
+    <!-- ══════ COPPA NAZIONALE ══════ -->
+    <div id="coppaView" class="view">
+        <div class="card">
+            <h3>Coppa Nazionale</h3>
+            <div class="coppa-tabs" style="display:flex;gap:8px;margin-bottom:16px">
+                <button class="coppa-tab active" data-phase="groups" onclick="switchCoppaTab('groups')">Gironi</button>
+                <button class="coppa-tab" data-phase="bracket" onclick="switchCoppaTab('bracket')">Tabellone KO</button>
+            </div>
+            <div id="coppaGroupsPanel">
+                <div id="coppaGroupsGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px"></div>
+            </div>
+            <div id="coppaBracketPanel" style="display:none">
+                <div id="coppaBracket"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Risultato Partita -->
+    <div id="matchModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>⚽ Risultato Partita</h2>
+            <div id="matchResult"></div>
+            <button class="btn btn-primary" onclick="closeMatchModal()">OK</button>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="spinner"></div>
+        <p>Caricamento...</p>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" style="display:none"></div>
+
+</div>
+
+<script src="logos.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
